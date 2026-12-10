@@ -16,6 +16,8 @@ using PRACTICAS_DE_APRENDIZAJE._08._Manejo_de_Ficheros._8._06_Saber_si_un_Ficher
 using PRACTICAS_DE_APRENDIZAJE._08._Manejo_de_Ficheros._8._07_Mas_Comprobaciones_de_Errores_Exepciones;
 using PRACTICAS_DE_APRENDIZAJE._08._Manejo_de_Ficheros._8._09_Leer_Datos_Basicos_de_un_Fichero_Binario;
 using PRACTICAS_DE_APRENDIZAJE._08._Manejo_de_Ficheros._8._10_Leer_Bloques_de_Datos_de_un_Fichero_Binario;
+using PRACTICAS_DE_APRENDIZAJE._08._Manejo_de_Ficheros._8._11_La_Posicion_en_el_Fichero;
+using PRACTICAS_DE_APRENDIZAJE._08._Manejo_de_Ficheros._8._12_Escribir_en_un_Fichero_Binario;
 
 
 namespace PRACTICAS_DE_APRENDIZAJE
@@ -24,7 +26,7 @@ namespace PRACTICAS_DE_APRENDIZAJE
     {
         static void Main(string[] args)
         {
-            Ejercicio8_10_1.Ejercicio();
+            Ejercicio8_12_1.Ejercicio();
         }
     }
 }
