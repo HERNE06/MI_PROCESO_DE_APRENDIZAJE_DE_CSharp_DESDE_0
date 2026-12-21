@@ -20,6 +20,7 @@ using PRACTICAS_DE_APRENDIZAJE._08._Manejo_de_Ficheros._8._11_La_Posicion_en_el_
 using PRACTICAS_DE_APRENDIZAJE._08._Manejo_de_Ficheros._8._12_Escribir_en_un_Fichero_Binario;
 using PRACTICAS_DE_APRENDIZAJE._08._Manejo_de_Ficheros._8._13_Ejemplo_Leer_Informacion_de_un_Fichero_BMP;
 using PRACTICAS_DE_APRENDIZAJE._08._Manejo_de_Ficheros._8._14_Leer_y_Escribir_en_un_Mismo_Fichero_Binario;
+using System.IO;
 
 
 namespace PRACTICAS_DE_APRENDIZAJE
@@ -28,7 +29,7 @@ namespace PRACTICAS_DE_APRENDIZAJE
     {
         static void Main(string[] args)
         {
-            RegistroDeNotas.IniciarPrograma();
+            Ejercicio8_14.Ejercicio8_14_8();
         }
     }
 }

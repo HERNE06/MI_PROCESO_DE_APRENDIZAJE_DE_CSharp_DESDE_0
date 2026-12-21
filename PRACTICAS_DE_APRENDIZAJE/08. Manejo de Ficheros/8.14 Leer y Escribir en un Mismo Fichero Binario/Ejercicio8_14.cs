@@ -1,5 +1,6 @@
 ﻿using System;
 using System.IO;
+using System.Linq.Expressions;
 
 namespace PRACTICAS_DE_APRENDIZAJE._08._Manejo_de_Ficheros._8._14_Leer_y_Escribir_en_un_Mismo_Fichero_Binario
 {
@@ -125,41 +126,185 @@ namespace PRACTICAS_DE_APRENDIZAJE._08._Manejo_de_Ficheros._8._14_Leer_y_Escribi
             }
         }
 
-        struct Fichero
-        {
-            string nombre;
-            long tamanyo;
-        }
-
         public static void Ejercicio8_14_5()
         {
             /*Crea un "traductor de C# a C " básico, que volcará todo el contenido de un fichero de texto a otro, pero reemplazando
              *"Console.WriteLine" con "printf", "Main" con "main", "string" con "char[80]", "Console.ReadLine" con "scanf", y 
              *eliminando "static" y "public" y las líneas que comiencen con "Using".*/
+
+            Console.WriteLine("TRADUCTOS DE C# A C.\n");
+
+            StreamReader ficheroLectura;
+            StreamWriter ficheroEscritura;
+
+            string ficheroCSharp, ficheroC, linea;
+
+            Console.Write("Nombre del fichero: ");
+            ficheroCSharp = Console.ReadLine();
+
+            ficheroC = ficheroCSharp.Replace(".cs", ".c");
+
+            try
+            {
+                ficheroLectura = File.OpenText(ficheroCSharp);
+                ficheroEscritura = File.CreateText(ficheroC);
+                ficheroEscritura.WriteLine("#include <stdio.h>");
+
+                do
+                {
+                    linea = ficheroLectura.ReadLine();
+
+                        if (linea != null && !linea.Contains("using"))
+                        {
+                            linea = linea
+                                .Replace("public", "")
+                                .Replace("static", "")
+                                .Replace("Console.WriteLine", "printf")
+                                .Replace("Main", "main")
+                                .Replace("string", "char[80]")
+                                .Replace("Console.ReadLine", "scanf");
+
+                            ficheroEscritura.WriteLine(linea);
+
+                        }
+                } while (linea != null);
+
+                ficheroLectura.Close();
+                ficheroEscritura.Close();
+
+                Console.WriteLine("Traduccion realizada correctamente...");
+            }
+            catch (IOException e)
+            {
+                Console.WriteLine("Error: {0}", e);
+            }
         }
 
         public static void Ejercicio8_14_55()
         {
             /*Un programa que pida al usuario el nombre de un fichero y una secuencia de 4 bytes, y diga si el fichero contiene esa 
              *secuencia de bytes.*/
+
+            Console.WriteLine("BUSCAR SECUENCUA DE BYTE EN UN FICHERIO.\n");
+
+            FileStream fichero;
+            string nombre;
+            byte[] secuencia, datos;
+
+            Console.Write("Nombre del fichero: ");
+            nombre = Console.ReadLine();
+
+            Console.Write("Escribe una secuencia de byte: ");
+            secuencia = new byte[4];
+            Console.WriteLine();
+            for(int i = 0; i<4; i++)
+            {
+                Console.Write("byte {0}: ",i+1);
+                secuencia[i] = Convert.ToByte(Console.ReadLine());
+            }
+
+            fichero = File.Open(nombre, FileMode.Open, FileAccess.ReadWrite);
+            datos = new byte[fichero.Length];
+            fichero.Read(datos, 0, (int)fichero.Length);
+
+            bool encontrado = false;
+
+            for(int i = 0; i <= datos.Length - secuencia.Length; i++)
+            {
+                bool coincide = true;
+                
+                for(int j = 0; j < secuencia.Length; j++)
+                {
+                    if(datos[i+j] != secuencia[j])
+                    {
+                        coincide = false;
+                        break;
+                    }
+                }
+
+                if (coincide)
+                {
+                    encontrado = true;
+                    break;
+                }
+            }
+
+            if (encontrado) Console.WriteLine("La secuencia de byte: {0},{1},{2},{3} se encuentra en el fichero: {4}", secuencia[0],secuencia[1],secuencia[2],secuencia[3], nombre);
+            else Console.WriteLine("La secuencia de byte: {0},{1},{2},{3} no se encuentra en el fichero: {4}", secuencia[0], secuencia[1], secuencia[2], secuencia[3], nombre);
         }
 
-        public static void Ejercicio8_14_6()
+        public static void Ejercicio8_14_6(string ficheroOriginal, string ficheroCopia)
         {
             /*Un programa que duplique un fichero, copiando todo su contenido a un nuevo fichero, byte a byte. El nombre de ambos 
              *ficheros se debe leer de la línea de comandos.*/
+
+            Console.WriteLine("COPIAS FICHERO Y PEGARLO EN OTRO BYTE A BYTE\n");
+
+            FileStream ficheroLectura, ficheroEscritura;
+            byte datos;
+
+            ficheroLectura = File.OpenRead(ficheroOriginal);
+            ficheroEscritura = File.Create(ficheroCopia);
+
+            for(int i = 0; i < ficheroLectura.Length; i++)
+            {
+                datos = (byte)ficheroLectura.ReadByte();
+                ficheroEscritura.WriteByte(datos);
+            }
+
+            ficheroLectura.Close();
+            ficheroEscritura.Close();
         }
 
-        public static void Ejercicio8_14_7()
+        public static void Ejercicio8_14_7(string ficheroOriginal, string ficheroCopia)
         {
             /*Un programa que duplique un fichero, copiando todo su contenido a un nuevo fichero, volcando todo el contenido en un array. 
              *El nombre de ambos ficheros se debe leer de la línea de comandos.*/
+
+            Console.WriteLine("COPIAS FICHERO Y PEGARLO EN OTRO CON UN ARRAY\n");
+
+            FileStream ficheroLectura, ficheroEscritura;
+            byte[] datos;
+
+            try
+            {
+                ficheroLectura = File.OpenRead(ficheroOriginal);
+                datos = new byte[ficheroLectura.Length];
+                ficheroLectura.Read(datos, 0, (byte)ficheroLectura.Length);
+                
+                ficheroEscritura = File.Create(ficheroCopia);
+                ficheroEscritura.Write(datos, 0, (byte)ficheroLectura.Length);
+                ficheroLectura.Close();
+                ficheroEscritura.Close();
+
+                Console.WriteLine("Fichero copiado correctamente...");
+            }
+            catch (IOException e)
+            {
+                Console.WriteLine("Error: {0}", e);
+            }
         }
 
         public static void Ejercicio8_14_8()
         {
-            /*Un programa que muestre el nombre del autor de un fichero de música en formato MP3 (tendrás que localizar en Internet la 
-             *información sobre dicho formato).*/
+            ///*Un programa que muestre el nombre del autor de un fichero de música en formato MP3 (tendrás que localizar en Internet la 
+            // *información sobre dicho formato).*/
+
+            //Console.WriteLine("AUTOR DE UN FICHERO .MP3\n");
+
+            //Console.Write("Nombre del fichero: ");
+            //string nombre = Console.ReadLine();
+            //byte[] datos = new byte[30];
+
+            //FileStream fichero = File.OpenRead(nombre);
+            //fichero.Seek(33, SeekOrigin.Begin);
+            //fichero.Read(datos, 0, 30);
+
+            //for(int i = 0; i < datos.Length; i++)
+            //{
+            //    Console.Write(datos[i]);
+            //}
+                     
         }
     }
 }
