@@ -159,6 +159,12 @@
     <Compile Include="08. Manejo de Ficheros\8.10 Leer Bloques de Datos de un Fichero Binario\Ejercicio8_10_1.cs" />
     <Compile Include="08. Manejo de Ficheros\8.11 La Posicion en el Fichero\Ejercicio8_11_1.cs" />
     <Compile Include="08. Manejo de Ficheros\8.12 Escribir en un Fichero Binario\Ejercicio8_12_1.cs" />
+    <Compile Include="08. Manejo de Ficheros\8.13 Ejemplo Leer Informacion de un Fichero BMP\Ejercicios8_13.cs" />
+    <Compile Include="08. Manejo de Ficheros\8.14 Leer y Escribir en un Mismo Fichero Binario\AgendaDeContactos.cs" />
+    <Compile Include="08. Manejo de Ficheros\8.14 Leer y Escribir en un Mismo Fichero Binario\Ejercicio8_14.cs" />
+    <Compile Include="08. Manejo de Ficheros\8.14 Leer y Escribir en un Mismo Fichero Binario\ManejoDeFicheros.cs" />
+    <Compile Include="08. Manejo de Ficheros\8.14 Leer y Escribir en un Mismo Fichero Binario\RegistroDeNotas.cs" />
+    <Compile Include="08. Manejo de Ficheros\8.14 Leer y Escribir en un Mismo Fichero Binario\RegistroDeProductos.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
@@ -168,8 +174,6 @@
   <ItemGroup>
     <Folder Include="07. Utilizacion Avanzada de Clases\7.6 Sobrecarga de Operadores\" />
     <Folder Include="08. Manejo de Ficheros\8.08 Conceptos Basicos Sobre Ficheros\" />
-    <Folder Include="08. Manejo de Ficheros\8.13 Ejemplo Leer Informacion de un Fichero BMP\" />
-    <Folder Include="08. Manejo de Ficheros\8.14 Leer y Escribir en un Mismo Fichero Binario\" />
     <Folder Include="09. Persistencia de Objetos\9.1 Por que la Persitencia\" />
     <Folder Include="09. Persistencia de Objetos\9.2 Creando un Objeto Serializable\" />
     <Folder Include="09. Persistencia de Objetos\9.3 Empleando Clases Auxiliares\" />

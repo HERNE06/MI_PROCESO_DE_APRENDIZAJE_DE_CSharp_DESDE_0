@@ -18,6 +18,8 @@ using PRACTICAS_DE_APRENDIZAJE._08._Manejo_de_Ficheros._8._09_Leer_Datos_Basicos
 using PRACTICAS_DE_APRENDIZAJE._08._Manejo_de_Ficheros._8._10_Leer_Bloques_de_Datos_de_un_Fichero_Binario;
 using PRACTICAS_DE_APRENDIZAJE._08._Manejo_de_Ficheros._8._11_La_Posicion_en_el_Fichero;
 using PRACTICAS_DE_APRENDIZAJE._08._Manejo_de_Ficheros._8._12_Escribir_en_un_Fichero_Binario;
+using PRACTICAS_DE_APRENDIZAJE._08._Manejo_de_Ficheros._8._13_Ejemplo_Leer_Informacion_de_un_Fichero_BMP;
+using PRACTICAS_DE_APRENDIZAJE._08._Manejo_de_Ficheros._8._14_Leer_y_Escribir_en_un_Mismo_Fichero_Binario;
 
 
 namespace PRACTICAS_DE_APRENDIZAJE
@@ -26,7 +28,7 @@ namespace PRACTICAS_DE_APRENDIZAJE
     {
         static void Main(string[] args)
         {
-            Ejercicio8_12_1.Ejercicio();
+            RegistroDeNotas.IniciarPrograma();
         }
     }
 }
