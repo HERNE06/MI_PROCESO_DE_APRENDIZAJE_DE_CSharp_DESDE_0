@@ -165,6 +165,10 @@
     <Compile Include="08. Manejo de Ficheros\8.14 Leer y Escribir en un Mismo Fichero Binario\ManejoDeFicheros.cs" />
     <Compile Include="08. Manejo de Ficheros\8.14 Leer y Escribir en un Mismo Fichero Binario\RegistroDeNotas.cs" />
     <Compile Include="08. Manejo de Ficheros\8.14 Leer y Escribir en un Mismo Fichero Binario\RegistroDeProductos.cs" />
+    <Compile Include="09. Persistencia de Objetos\Ejercicio9_1_1.cs" />
+    <Compile Include="09. Persistencia de Objetos\EJercicio9_2_1.cs" />
+    <Compile Include="09. Persistencia de Objetos\DatoDePersonas.cs" />
+    <Compile Include="09. Persistencia de Objetos\SistemaEstudiantes.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
@@ -174,10 +178,6 @@
   <ItemGroup>
     <Folder Include="07. Utilizacion Avanzada de Clases\7.6 Sobrecarga de Operadores\" />
     <Folder Include="08. Manejo de Ficheros\8.08 Conceptos Basicos Sobre Ficheros\" />
-    <Folder Include="09. Persistencia de Objetos\9.1 Por que la Persitencia\" />
-    <Folder Include="09. Persistencia de Objetos\9.2 Creando un Objeto Serializable\" />
-    <Folder Include="09. Persistencia de Objetos\9.3 Empleando Clases Auxiliares\" />
-    <Folder Include="09. Persistencia de Objetos\9.4 Volcando a un Fichero de Texto\" />
     <Folder Include="10. Acceso a Base de Datos Relacionales\10.1 Nociones Minimas de Base de Datos Relaciones\" />
     <Folder Include="10. Acceso a Base de Datos Relacionales\10.2 Nociones Minimas de Lenguaje SQL\" />
     <Folder Include="10. Acceso a Base de Datos Relacionales\10.3 Acceso a Bases de Datos con SQLite\" />

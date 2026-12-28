@@ -21,6 +21,9 @@ using PRACTICAS_DE_APRENDIZAJE._08._Manejo_de_Ficheros._8._12_Escribir_en_un_Fic
 using PRACTICAS_DE_APRENDIZAJE._08._Manejo_de_Ficheros._8._13_Ejemplo_Leer_Informacion_de_un_Fichero_BMP;
 using PRACTICAS_DE_APRENDIZAJE._08._Manejo_de_Ficheros._8._14_Leer_y_Escribir_en_un_Mismo_Fichero_Binario;
 using System.IO;
+using PRACTICAS_DE_APRENDIZAJE._09._Persistencia_de_Objetos._9._1_Por_que_la_Persitencia;
+using PRACTICAS_DE_APRENDIZAJE._09._Persistencia_de_Objetos._9._2_Creando_un_Objeto_Serializable;
+using PRACTICAS_DE_APRENDIZAJE._09._Persistencia_de_Objetos;
 
 
 namespace PRACTICAS_DE_APRENDIZAJE
@@ -29,7 +32,7 @@ namespace PRACTICAS_DE_APRENDIZAJE
     {
         static void Main(string[] args)
         {
-            Ejercicio8_14.Ejercicio8_14_8();
+            SistemaEstudiantes.SistemaEstudiante();
         }
     }
 }
